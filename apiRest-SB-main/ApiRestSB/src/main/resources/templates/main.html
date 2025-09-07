@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0"
+	crossorigin="anonymous">
+
+
+
+
+
+
+
+<title>Massive Validation Hitss</title>
+</head>
+<body>
+	<div class="container-xxl">
+		<h1>Validación JSONs: Comparación masiva de data y estructura</h1>
+
+		<form th:action="@{/test}" method="post" enctype="multipart/form-data">
+
+
+			<div class="mb-1">
+				<label for="formFile" class="form-label">Ingresar Json
+					Antes:</label> <input class="form-control" type="file" name="jsonAntes">
+			</div>
+			<br> <br>
+			<div class="mb-1">
+				<label for="formFile" class="form-label">Ingresar Json
+					Después:</label> <input class="form-control" type="file" name="jsonDespues">
+			</div>
+
+			<br>
+			<div class="mb-1">
+				<input type="submit" value="Comparar versiones" />
+			</div>
+
+			<br> <br>
+
+			<div class="container-xxl">
+
+				<table class="table table-success table-striped">
+					<thead>
+						<tr>
+							<th>Diferencias Encontradas</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="book : ${noCoincidencias}">
+							<td><span th:text="${book}"> Title </span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+
+
+		</form>
+	</div>
+
+
+
+
+
+</body>
+</html>
